@@ -1,0 +1,15 @@
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=5680.45..5710.45 rows=2000 width=70) (actual time=28.088..28.452 rows=2000 loops=1)
+   Group Key: ticker
+   Batches: 1  Memory Usage: 1137kB
+   Buffers: shared hit=66 read=1393
+   ->  Index Scan using idx_stock_prices_date_btree on stock_prices  (cost=0.43..4651.99 rows=137128 width=20) (actual time=0.023..10.914 rows=130000 loops=1)
+         Index Cond: ((price_date >= '2018-01-01'::date) AND (price_date <= '2018-03-31'::date))
+         Buffers: shared hit=66 read=1393
+ Planning:
+   Buffers: shared hit=175 read=5
+ Planning Time: 0.444 ms
+ Execution Time: 28.641 ms
+(11 rows)
+

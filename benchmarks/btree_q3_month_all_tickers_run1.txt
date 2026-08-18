@@ -1,0 +1,16 @@
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..134723.66 rows=41298 width=50) (actual time=58.210..127.470 rows=44000 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3913 read=76768
+   ->  Parallel Seq Scan on stock_prices  (cost=0.00..129593.86 rows=17208 width=50) (actual time=55.711..123.723 rows=14667 loops=3)
+         Filter: ((price_date >= '2015-06-01'::date) AND (price_date <= '2015-06-30'::date))
+         Rows Removed by Filter: 2594000
+         Buffers: shared hit=3913 read=76768
+ Planning:
+   Buffers: shared hit=114
+ Planning Time: 0.410 ms
+ Execution Time: 128.357 ms
+(12 rows)
+

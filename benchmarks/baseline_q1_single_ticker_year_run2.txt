@@ -1,0 +1,16 @@
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..138770.98 rows=254 width=50) (actual time=70.170..106.937 rows=262 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=96 read=80585
+   ->  Parallel Seq Scan on stock_prices  (cost=0.00..137745.58 rows=106 width=50) (actual time=69.123..105.355 rows=87 loops=3)
+         Filter: ((price_date >= '2020-01-01'::date) AND (price_date <= '2020-12-31'::date) AND ((ticker)::text = 'T1000'::text))
+         Rows Removed by Filter: 2608579
+         Buffers: shared hit=96 read=80585
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.142 ms
+ Execution Time: 106.962 ms
+(12 rows)
+

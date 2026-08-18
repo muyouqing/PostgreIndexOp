@@ -1,0 +1,31 @@
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=131137.90..131684.60 rows=2000 width=70) (actual time=117.639..120.337 rows=2000 loops=1)
+   Group Key: ticker
+   Buffers: shared hit=880 read=79817
+   ->  Gather Merge  (cost=131137.90..131604.60 rows=4000 width=70) (actual time=117.632..118.398 rows=6000 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=880 read=79817
+         ->  Sort  (cost=130137.87..130142.87 rows=2000 width=70) (actual time=116.499..116.538 rows=2000 loops=3)
+               Sort Key: ticker
+               Sort Method: quicksort  Memory: 299kB
+               Buffers: shared hit=880 read=79817
+               Worker 0:  Sort Method: quicksort  Memory: 299kB
+               Worker 1:  Sort Method: quicksort  Memory: 299kB
+               ->  Partial HashAggregate  (cost=129998.21..130028.21 rows=2000 width=70) (actual time=113.668..113.974 rows=2000 loops=3)
+                     Group Key: ticker
+                     Batches: 1  Memory Usage: 1137kB
+                     Buffers: shared hit=864 read=79817
+                     Worker 0:  Batches: 1  Memory Usage: 1137kB
+                     Worker 1:  Batches: 1  Memory Usage: 1137kB
+                     ->  Parallel Seq Scan on stock_prices  (cost=0.00..129593.50 rows=53962 width=20) (actual time=56.864..110.025 rows=43333 loops=3)
+                           Filter: ((price_date >= '2018-01-01'::date) AND (price_date <= '2018-03-31'::date))
+                           Rows Removed by Filter: 2565333
+                           Buffers: shared hit=864 read=79817
+ Planning:
+   Buffers: shared hit=125 read=5
+ Planning Time: 0.269 ms
+ Execution Time: 120.422 ms
+(27 rows)
+

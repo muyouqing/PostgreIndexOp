@@ -1,0 +1,11 @@
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_stock_prices_date_btree on stock_prices  (cost=0.43..1366.13 rows=40185 width=50) (actual time=0.015..3.956 rows=44000 loops=1)
+   Index Cond: ((price_date >= '2015-06-01'::date) AND (price_date <= '2015-06-30'::date))
+   Buffers: shared hit=497
+ Planning:
+   Buffers: shared hit=129
+ Planning Time: 0.366 ms
+ Execution Time: 5.229 ms
+(7 rows)
+

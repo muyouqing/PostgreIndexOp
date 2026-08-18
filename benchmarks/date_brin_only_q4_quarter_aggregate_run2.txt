@@ -1,0 +1,35 @@
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=112386.00..112932.70 rows=2000 width=70) (actual time=15.403..18.944 rows=2000 loops=1)
+   Group Key: ticker
+   Buffers: shared hit=1377
+   ->  Gather Merge  (cost=112386.00..112852.70 rows=4000 width=70) (actual time=15.394..16.395 rows=6000 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=1377
+         ->  Sort  (cost=111385.98..111390.98 rows=2000 width=70) (actual time=13.869..13.920 rows=2000 loops=3)
+               Sort Key: ticker
+               Sort Method: quicksort  Memory: 299kB
+               Buffers: shared hit=1377
+               Worker 0:  Sort Method: quicksort  Memory: 299kB
+               Worker 1:  Sort Method: quicksort  Memory: 299kB
+               ->  Partial HashAggregate  (cost=111246.32..111276.32 rows=2000 width=70) (actual time=9.503..9.934 rows=2000 loops=3)
+                     Group Key: ticker
+                     Batches: 1  Memory Usage: 1137kB
+                     Buffers: shared hit=1361
+                     Worker 0:  Batches: 1  Memory Usage: 1137kB
+                     Worker 1:  Batches: 1  Memory Usage: 1137kB
+                     ->  Parallel Bitmap Heap Scan on stock_prices  (cost=68.14..110861.07 rows=51367 width=20) (actual time=0.067..3.326 rows=43333 loops=3)
+                           Recheck Cond: ((price_date >= '2018-01-01'::date) AND (price_date <= '2018-03-31'::date))
+                           Rows Removed by Index Recheck: 123
+                           Heap Blocks: lossy=515
+                           Buffers: shared hit=1361
+                           ->  Bitmap Index Scan on idx_stock_prices_date_brin  (cost=0.00..37.32 rows=124125 width=0) (actual time=0.160..0.160 rows=13440 loops=1)
+                                 Index Cond: ((price_date >= '2018-01-01'::date) AND (price_date <= '2018-03-31'::date))
+                                 Buffers: shared hit=17
+ Planning:
+   Buffers: shared hit=190
+ Planning Time: 0.230 ms
+ Execution Time: 19.052 ms
+(31 rows)
+

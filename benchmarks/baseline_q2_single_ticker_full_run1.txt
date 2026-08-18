@@ -1,0 +1,16 @@
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..122831.22 rows=3898 width=50) (actual time=0.129..120.706 rows=3913 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=288 read=80393
+   ->  Parallel Seq Scan on stock_prices  (cost=0.00..121441.42 rows=1624 width=50) (actual time=0.083..119.029 rows=1304 loops=3)
+         Filter: ((ticker)::text = 'T1000'::text)
+         Rows Removed by Filter: 2607362
+         Buffers: shared hit=288 read=80393
+ Planning:
+   Buffers: shared hit=81
+ Planning Time: 0.126 ms
+ Execution Time: 120.792 ms
+(12 rows)
+

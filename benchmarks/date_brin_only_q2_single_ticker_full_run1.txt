@@ -1,0 +1,15 @@
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on stock_prices  (cost=90.56..12856.03 rows=3888 width=50) (actual time=1.252..19.720 rows=3913 loops=1)
+   Recheck Cond: ((ticker)::text = 'T1000'::text)
+   Heap Blocks: exact=3913
+   Buffers: shared hit=266 read=3665
+   ->  Bitmap Index Scan on idx_stock_prices_ticker_date  (cost=0.00..89.59 rows=3888 width=0) (actual time=0.424..0.424 rows=3913 loops=1)
+         Index Cond: ((ticker)::text = 'T1000'::text)
+         Buffers: shared hit=4 read=14
+ Planning:
+   Buffers: shared hit=129
+ Planning Time: 0.436 ms
+ Execution Time: 19.915 ms
+(11 rows)
+

@@ -1,0 +1,16 @@
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on stock_prices  (cost=47.20..70730.14 rows=40370 width=50) (actual time=0.324..4.128 rows=44000 loops=1)
+   Recheck Cond: ((price_date >= '2015-06-01'::date) AND (price_date <= '2015-06-30'::date))
+   Rows Removed by Index Recheck: 2560
+   Heap Blocks: lossy=480
+   Buffers: shared hit=497
+   ->  Bitmap Index Scan on idx_stock_prices_date_brin  (cost=0.00..37.11 rows=43444 width=0) (actual time=0.278..0.278 rows=4800 loops=1)
+         Index Cond: ((price_date >= '2015-06-01'::date) AND (price_date <= '2015-06-30'::date))
+         Buffers: shared hit=17
+ Planning:
+   Buffers: shared hit=139
+ Planning Time: 0.420 ms
+ Execution Time: 5.237 ms
+(12 rows)
+
